@@ -29,7 +29,9 @@ If the game is not found: `powershell -ExecutionPolicy Bypass -File install.ps1 
 **Remove:** run `uninstall.bat`, or use "Verify integrity of game files" in Steam.
 
 ## Please know
-- Beta. Tested on one PC only, by starting the game's Java directly; the installer has been tested on copies of the start file. Back up your save first.
+- Beta. Tested on one PC only: installed with this installer and started through Steam with 211 mods up to the main menu; the memory numbers above come from runs that started the game's Java directly. Back up your save first.
+- **If you installed the first version (December 27, 2026): with it the game closed right after starting.** Run the new `install.bat` over it, or `uninstall.bat`.
+- The version line on the main menu counts the added file (`classpath=`). That is the game telling you an extra file is loaded.
 - Windows only. Dedicated servers are not covered.
 - This is a program that runs inside the game, so check it before you trust it: the whole source is in `src`, and `build.py` builds the jar.
 
@@ -44,5 +46,7 @@ If the game is not found: `powershell -ExecutionPolicy Bypass -File install.ps1 
 3. 게임이 업데이트되거나 파일 무결성 검사를 하면 다시 실행합니다.
 
 **지우기:** `uninstall.bat` 을 실행하거나 스팀에서 파일 무결성 검사를 합니다.
+
+**처음 버전(2026-12-27)을 설치하셨다면:** 게임이 켜지자마자 꺼지는 문제가 있었습니다. 새 `install.bat` 을 다시 실행하거나 `uninstall.bat` 으로 지우면 됩니다.
 
 **알아두기:** PC 한 대에서만 시험한 베타입니다. 세이브를 먼저 백업해 주세요. 소스는 `src` 에 모두 있습니다.

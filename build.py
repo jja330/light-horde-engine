@@ -1,11 +1,12 @@
 """Builds LightHordeEngine.jar. The game's own classes are too new for the compiler on this PC, so it gets empty stand-ins with the same names; they are not shipped."""
+import os
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-JAVAC = "javac"  # any JDK from 9 on
+JAVAC = os.environ.get("JAVAC", "javac")  # any JDK from 9 on
 STUBS = {
     "zombie/UpdateSchedulerSimulationLevel": "package zombie; public enum UpdateSchedulerSimulationLevel { FULL; public UpdateSchedulerSimulationLevel less() { return null; } public UpdateSchedulerSimulationLevel max(UpdateSchedulerSimulationLevel o) { return null; } }",
     "zombie/MovingObjectUpdateScheduler": "package zombie; public class MovingObjectUpdateScheduler { public long getFrameCounter() { return 0; } public UpdateSchedulerSimulationLevel getUpdateSchedulerSimulationLevelForObject(zombie.iso.IsoMovingObject o, float f) { return null; } }",
@@ -33,6 +34,6 @@ with tempfile.TemporaryDirectory() as td:
     subprocess.run([JAVAC, "-encoding", "UTF-8", "-d", str(td / "out"), *files], check=True, timeout=60)
     with zipfile.ZipFile(HERE / "LightHordeEngine.jar", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\r\nPremain-Class: lighthorde.Agent\r\n\r\n")
-        for c in ("lighthorde/Fast.class", "lighthorde/Agent.class", "lighthorde/Slim.class", "lighthorde/Slim$Bits.class", "lighthorde/Host.class"):
+        for c in ("lighthorde/Main.class", "lighthorde/Fast.class", "lighthorde/Agent.class", "lighthorde/Slim.class", "lighthorde/Slim$Bits.class", "lighthorde/Host.class"):
             z.write(td / "out" / c, c)
 print("built", (HERE / "LightHordeEngine.jar").stat().st_size, "bytes")
